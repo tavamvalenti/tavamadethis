@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 /* The Tiny World game used to live at this address. Old invite links (?ref=), installed home-screen copies and deep links go straight to its new home. */
-(function(){var q=location.search,h=location.hash,tw=/[?&](ref|map|touch|font|boards)=/.test(q),sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,own=h===''||/^#(top|work|services|about|contact|veloura|vylos|video|webdesign|onewheel|realestate|trades|tinyworld|collective|origin)$/.test(h);
+(function(){var q=location.search,h=location.hash,tw=/[?&](ref|map|touch|font|boards)=/.test(q),sa=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,own=h===''||/^#(top|work|services|about|contact|veloura|vylos|video|webdesign|onewheel|realestate|trades|dailyindy|tinyworld|collective|origin)$/.test(h);
 if(h==='#about'){location.replace('/about/');return;}
 if(tw||sa||!own)location.replace('/tiny-world/'+q+h);})();
 </script>
@@ -461,6 +461,13 @@ img,video{max-width:100%}
 .contact small{font-family:var(--mono);font-size:12px;color:#B9BDB4}
 @media (prefers-reduced-motion: reduce){.name span{animation:none}.caret{animation:none}.t-tiny .btn{animation:none}html{scroll-behavior:auto}}
 /* SD Onewheel Rentals: deep ocean with coral, the client's own palette */
+/* Daily Indy: a morning sky with a rising sun, the app icon's own palette */
+.t-daily{--fg:#FFFFFF;--mut:rgba(234,244,255,.82);--line:rgba(255,255,255,.3);--acc:#FFD27A;--chip:rgba(255,255,255,.12);--btnbg:#FFFFFF;--btnfg:#0A4FB8;--card:rgba(255,255,255,.1);--bg0:#0A5FD8;
+  background:radial-gradient(55% 80% at 82% 110%,rgba(255,196,96,.45),transparent 70%),linear-gradient(135deg,#0A56D6 0%,#0C7BF2 55%,#1AA9EE 100%)}
+.t-daily .title{font-weight:600}
+.t-daily .panel .inner{max-width:1180px}
+.t-daily .shots img{height:clamp(300px,34vw,440px);border-radius:18px;box-shadow:0 20px 40px rgba(4,30,90,.45);background:#0b1020}
+.t-daily .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 .t-onewheel{--fg:#F4EFE4;--mut:#A9C4CF;--line:rgba(244,239,228,.2);--acc:#FF7A4F;--chip:rgba(244,239,228,.06);--btnbg:#FF7A4F;--btnfg:#1A0A04;--card:rgba(244,239,228,.05);--bg0:#06131B;
   background:radial-gradient(70% 90% at 85% 0%,rgba(22,184,176,.14),transparent 70%),#06131B}
 .t-onewheel .title{font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.045em}
@@ -980,7 +987,7 @@ fromHash();addEventListener('hashchange',fromHash);
 var re=document.querySelector('#realestate > .wrap > button');function fit(){b.style.minHeight='';if(re)b.style.minHeight=re.offsetHeight+'px'}fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
 </script>
 <div class="stack pers">
-<div class="grp-label"><div class="wrap"><span class="mono"><b>02</b>Personal projects</span><span class="mono cnt">4 projects</span></div></div>
+<div class="grp-label"><div class="wrap"><span class="mono"><b>02</b>Personal projects</span><span class="mono cnt">5 projects</span></div></div>
 <article class="row t-veloura" id="veloura">
   <div class="wrap">
     <button type="button" aria-expanded="false" aria-controls="p-veloura"><span class="title">Veloura</span><span class="meta"><b>Design &amp; Development</b><span class="mono">Mac app &middot; live beta</span></span><span class="plus" aria-hidden="true">+</span></button>
@@ -998,6 +1005,25 @@ var re=document.querySelector('#realestate > .wrap > button');function fit(){b.s
       </div>
       <ul class="hl"><li>Writes real notes into FL Studio's Piano Roll and drum sequencer</li><li>Every write is verified, and one Cmd+Z undoes it</li><li>Electron app, local Python service, swappable AI layer</li></ul>
       <details class="tech"><summary>Technical notes</summary><dl><div><dt>Idea</dt><dd>Producers lose momentum turning an idea into notes. Veloura lets you describe a beat and get real, editable notes in FL Studio, not audio.</dd></div><div><dt>My part</dt><dd>Product design and development: the Mac app, the composing service and the bridge into FL Studio.</dd></div><div><dt>How it works</dt><dd>An Electron app starts a local Python service. It plans the music, checks every plan, then writes notes into FL&rsquo;s Piano Roll through a script bridge and drums into the step sequencer over virtual MIDI.</dd></div><div><dt>Hardest part</dt><dd>FL Studio&rsquo;s scripting is limited, so every write is read back and verified, and one Cmd+Z undoes it without touching the producer&rsquo;s own notes.</dd></div><div><dt>Next</dt><dd>Mixer and plugin control, and letting Veloura hear a beat so it can critique the sound, not just the notes.</dd></div></dl></details>
+    </div></div></div>
+  </div>
+</article>
+<!-- ============ DAILY INDY ============ -->
+<article class="row t-daily" id="dailyindy">
+  <div class="wrap">
+    <button type="button" aria-expanded="false" aria-controls="p-daily"><span class="title">Daily Indy</span><span class="meta"><b>iOS App Design &amp; Development</b><span class="mono">iPhone app &middot; beta</span></span><span class="plus" aria-hidden="true">+</span></button>
+    <div class="panel" id="p-daily"><div><div class="inner">
+      <p class="lede">A calm iPhone planner that puts your whole day on one screen: schedule, to-dos, steps, sleep, spending and the weather. No account, no ads, and everything stays on your phone.</p>
+      <div class="actions"><a class="btn big" href="/daily-indy/">See Daily Indy &nearr;</a><a class="btn ghost" href="https://testflight.apple.com/join/9ZmeC3vf" rel="noopener">Get it on TestFlight</a><div class="chips"><span>SwiftUI</span><span>WidgetKit</span><span>HealthKit</span><span>MapKit</span></div></div>
+      <div class="shots" tabindex="0" aria-label="Daily Indy screenshots">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/1-today-440.webp" width="440" height="956" decoding="async" alt="Daily Indy Today screen">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/2-tasks-440.webp" width="440" height="956" decoding="async" alt="Daily Indy Tasks screen">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/3-week-440.webp" width="440" height="956" decoding="async" alt="Daily Indy Week screen">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/4-me-440.webp" width="440" height="956" decoding="async" alt="Daily Indy Me screen with steps, sleep and spending">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/5-places-440.webp" width="440" height="956" decoding="async" alt="Daily Indy places screen">
+        <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="daily-indy/img/6-edit-440.webp" width="440" height="956" decoding="async" alt="Daily Indy layout editor">
+      </div>
+      <ul class="hl"><li>Quick add that reads plain words like &ldquo;Call Mom Fri 5pm&rdquo;</li><li>Health, Calendar, Apple Pay and Apple Maps on one calm screen</li><li>Private by design: no account, no server, nothing leaves the phone</li></ul>
     </div></div></div>
   </div>
 </article>
